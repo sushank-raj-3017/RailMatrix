@@ -220,7 +220,22 @@ def generate_ai_report():
     except Exception as e:
         print(f"AI generation failed: {e}")
         abort(500, description="Failed to generate AI report.")
+# ... existing imports and setup ...
 
+# --- ADD THIS NEW ENDPOINT ---
+@app.route("/api/health", methods=['GET'])
+def health_check():
+    """
+    Simple health check endpoint for uptime monitors.
+    Returns 200 OK if the server is running.
+    """
+    return jsonify({
+        "status": "healthy", 
+        "message": "RailTrack Backend is operational",
+        "timestamp": datetime.utcnow().isoformat()
+    }), 200
+
+# ... existing code ...
 
 # --- 4. MAIN EXECUTION BLOCK ---
 if __name__ == '__main__':
